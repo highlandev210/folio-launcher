@@ -64,7 +64,7 @@ import dev.personalspace.launcher.ui.screens.UsageDeniedScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/** Destinations. Home is the root pager with personal space on the left. */
+/** Destinations. Home is the root pager with tardis on the left. */
 sealed interface Route {
     data object Root : Route
     data class Onboarding(val step: Int) : Route

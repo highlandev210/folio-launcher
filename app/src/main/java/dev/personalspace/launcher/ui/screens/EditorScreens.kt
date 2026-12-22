@@ -267,6 +267,6 @@ fun EventEditorScreen(viewModel: LauncherViewModel, nav: Nav, id: Long?, epochDa
                 }
             }
         }
-        Text("Saved in personal space.", style = Type.labelMuted)
+        Text("Saved in tardis.", style = Type.labelMuted)
     }
 }

@@ -2,6 +2,7 @@ package dev.personalspace.launcher
 
 import android.app.Application
 import android.os.Looper
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -15,6 +16,7 @@ import dev.personalspace.launcher.gallery.SampleSpace
 import java.io.File
 import java.time.Duration
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,7 +26,10 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Renders key screens across Expressive and Warm theme styles in both light and dark modes. */
+/**
+ * Composes key screens in the Expressive and Warm theme styles, light and dark, to catch runtime errors.
+ * With -Prenders=true each is written to build/renders/themes/<style>/<mode>/NN-id.png.
+ */
 @OptIn(ExperimentalRoborazziApi::class)
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(sdk = [30], qualifiers = "w375dp-h812dp-xxhdpi")
@@ -49,6 +54,8 @@ class ThemePreviewTest(
     @get:Rule
     val compose = createComposeRule()
 
+    private val renders = System.getProperty("renders") == "true"
+
     @Test
     fun renderTheme() {
         val app: Application = RuntimeEnvironment.getApplication()
@@ -70,7 +77,13 @@ class ThemePreviewTest(
         }
         val mode = if (dark) "dark" else "light"
         val out = "build/renders/themes/${style.name.lowercase()}/$mode/$screenName.png"
-        if (screen.sheet) captureScreenRoboImage(out) else compose.onRoot().captureRoboImage(out)
+        // Renders show the live clock, so they are written on request rather than verified.
+        when {
+            // A sheet is a second window, so there are two roots then.
+            !renders -> assertEquals(if (screen.sheet) 2 else 1, compose.onAllNodes(isRoot()).fetchSemanticsNodes().size)
+            screen.sheet -> captureScreenRoboImage(out)
+            else -> compose.onRoot().captureRoboImage(out)
+        }
         sample.close()
     }
 }

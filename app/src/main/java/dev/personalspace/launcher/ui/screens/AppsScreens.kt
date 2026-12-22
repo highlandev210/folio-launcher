@@ -273,7 +273,7 @@ fun AllAppsScreen(viewModel: LauncherViewModel, nav: Nav) {
                     .padding(horizontal = if (barDesign.isExpressive) 20.dp else 12.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
-                Text("Search apps or space", style = ts(16f, 300, Muted, lh = 1.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("Search apps or tardis", style = ts(16f, 300, Muted, lh = 1.5f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             SpaceButton("A–Z", { jumpGrid = true }, height = if (barDesign.isExpressive) 52.dp else 44.dp, paddingH = if (barDesign.isExpressive) 18.dp else 12.dp)
         }
@@ -523,7 +523,7 @@ fun SearchScreen(viewModel: LauncherViewModel, nav: Nav, initialQuery: String = 
                 }
             }
             if (spaceHits.isNotEmpty()) {
-                item { SearchSection("Personal space") }
+                item { SearchSection("Tardis") }
                 items(spaceHits.size) { index ->
                     val hit = spaceHits[index]
                     Row(
@@ -597,7 +597,7 @@ private fun SearchEmpty(query: String, onQuery: (String) -> Unit, contactsGrante
         onBack = { nav.back() },
         actions = { SpaceButton("Clear search", { onQuery("") }, Modifier.fillMaxWidth(), solid = true) },
     ) {
-        FieldInput("Search", query, onQuery, "Search apps and personal space", imeAction = ImeAction.Search, onDone = onWeb)
+        FieldInput("Search", query, onQuery, "Search apps and tardis", imeAction = ImeAction.Search, onDone = onWeb)
         Text("Try another name.", style = ts(24f, 300, ls = -0.5f))
         Text("You can also search the web.", style = Type.bodyMuted)
         SpaceButton("Search the web for $q", onWeb, Modifier.fillMaxWidth())
@@ -810,7 +810,7 @@ fun ChoosePauseScreen(viewModel: LauncherViewModel, nav: Nav, appId: String) {
         Text("A moment to choose before the app opens.", style = Type.bodyMuted)
         Choices(listOf("Off", "5 s", "15 s"), choice, { choice = it })
         Divider()
-        Text("Applies when you open ${app.label} from personal space.", style = Type.labelMuted)
+        Text("Applies when you open ${app.label} from Folio.", style = Type.labelMuted)
     }
 }
 
@@ -858,7 +858,7 @@ fun ChooseLimitScreen(viewModel: LauncherViewModel, nav: Nav, appId: String) {
             Text(if (minutes > 0) "Today · $used of $minutes min" else "Today · $used min", style = Type.labelMuted)
         }
         Divider()
-        Text("The limit is checked when you open the app from personal space.", style = Type.labelMuted)
+        Text("The limit is checked when you open the app from Folio.", style = Type.labelMuted)
     }
 }
 

@@ -16,7 +16,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import dev.personalspace.launcher.service.HoldNotificationService
 
-/** What personal space may use on this phone. */
+/** What Folio may use on this phone. */
 data class AccessState(
     val isHome: Boolean = false,
     val usage: Boolean = false,

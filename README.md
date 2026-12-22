@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/images/hero.png" alt="personal space: the launcher, personal space, All apps, Focus and Screen time, in light and dark" width="100%">
+<img src="docs/images/hero.png" alt="Folio: Home, tardis, All apps, Focus and Screen time, in light and dark" width="100%">
 
-# personal space
+# Folio
 
 **A quiet home screen for Android.**
 Today's plan and six apps. Everything else waits until you go looking.
 
-[![Build](https://github.com/highlandev210/personal-space-android/actions/workflows/android.yml/badge.svg)](https://github.com/highlandev210/personal-space-android/actions/workflows/android.yml)
+[![Build](https://github.com/highlandev210/folio-launcher/actions/workflows/android.yml/badge.svg)](https://github.com/highlandev210/folio-launcher/actions/workflows/android.yml)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-111111)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-111111)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-111111)
@@ -17,10 +17,10 @@ Today's plan and six apps. Everything else waits until you go looking.
 
 ---
 
-personal space replaces your launcher with one calm page: the date, what is on today and a short
-list of favourites. Notifications are held and delivered together, apps can ask you to pause before
-they open, and a swipe to the right opens a private space for your calendar, notes, projects and
-feeds. Everything is stored on the phone.
+Folio replaces your launcher with one calm page: the date, what is on today and a short list of
+favourites. Notifications are held and delivered together, apps can ask you to pause before they
+open, and a swipe to the right opens **tardis**, a private page for your calendar, notes, projects
+and feeds. It is bigger on the inside. Everything is stored on the phone.
 
 It is written in Kotlin with Jetpack Compose, and every one of its 48 screens was built natively
 from a single design file, in light and dark.
@@ -43,15 +43,15 @@ from a single design file, in light and dark.
 <table>
 <tr>
 <td width="25%"><img src="docs/screenshots/launcher.png" alt="Home"></td>
-<td width="25%"><img src="docs/screenshots/space.png" alt="Personal space"></td>
+<td width="25%"><img src="docs/screenshots/tardis.png" alt="Tardis"></td>
 <td width="25%"><img src="docs/screenshots/apps.png" alt="All apps"></td>
 <td width="25%"><img src="docs/screenshots/search.png" alt="Search"></td>
 </tr>
 <tr>
 <td valign="top"><b>Home</b><br>The date, battery and screen time, the Today card and up to six favourites with live message lines.</td>
-<td valign="top"><b>Personal space</b><br>A week or month calendar, Today, Coming up, notes, projects and RSS feeds. Swipe right from Home.</td>
+<td valign="top"><b>Tardis</b><br>A week or month calendar, Today, Coming up, notes, projects and RSS feeds. Swipe right from Home.</td>
 <td valign="top"><b>All apps</b><br>An alphabet rail, a jump grid, hidden apps and per-app options.</td>
-<td valign="top"><b>Search</b><br>Apps, personal space, contacts and the web, from one field.</td>
+<td valign="top"><b>Search</b><br>Apps, tardis, contacts and the web, from one field.</td>
 </tr>
 <tr>
 <td><img src="docs/screenshots/pause.png" alt="Pause before opening"></td>
@@ -128,8 +128,8 @@ Open the folder in Android Studio, or build from the command line:
 ```
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Every push to `main` also builds
-one: open the latest [Android workflow run](https://github.com/highlandev210/personal-space-android/actions/workflows/android.yml)
-and download **personal-space-debug**.
+one: open the latest [Android workflow run](https://github.com/highlandev210/folio-launcher/actions/workflows/android.yml)
+and download **folio-debug**.
 
 ### Install
 
@@ -158,7 +158,7 @@ the right settings page.
 | Usage access | Screen time and daily limits |
 | Do Not Disturb access | Silencing the phone during Focus |
 | Contacts | Contact results in Search and starred contacts that ring through |
-| Calendar | Showing phone calendars in personal space |
+| Calendar | Showing phone calendars in tardis |
 | Notifications | The delivery summary of held notifications |
 | Internet | RSS feeds and calendar addresses |
 
@@ -171,7 +171,7 @@ access can be turned on. The app walks you through it.
 | --- | --- |
 | UI | Jetpack Compose, Material 3, Navigation 3 |
 | State | ViewModel, Kotlin coroutines and Flow |
-| Storage | Room (personal space, held notifications), DataStore (settings) |
+| Storage | Room (tardis, held notifications), DataStore (settings) |
 | Background | WorkManager |
 | Network | OkHttp, with RSS, Atom and iCalendar parsers |
 | Dependency injection | Hilt |
@@ -188,9 +188,12 @@ app/src/main/java/dev/personalspace/launcher
     ├── Components.kt          rows, buttons, sheets and inputs shared by every screen
     ├── Text.kt                CSS-style line boxes for Compose text
     ├── Motion.kt              the shared motion language
-    └── screens/               Home, personal space, Apps, Focus, Settings and editors
+    └── screens/               Home, tardis, Apps, Focus, Settings and editors
 app/src/debug/.../gallery      a debug-only gallery that opens any screen over sample data
 ```
+
+The package name, `dev.personalspace.launcher`, comes from the project's first name. Keeping it
+lets existing installs update in place.
 
 ## Tests and renders
 

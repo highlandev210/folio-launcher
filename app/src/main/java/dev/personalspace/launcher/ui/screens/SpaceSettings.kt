@@ -121,7 +121,7 @@ fun SpaceSettingsScreen(viewModel: LauncherViewModel, nav: Nav, initialTab: Int)
             .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 40.dp),
     ) {
         SpaceHeader(
-            "personal space", agenda.count { it.date == today && !it.done },
+            "tardis", agenda.count { it.date == today && !it.done },
             projects.count { it.status == ProjectStatus.Active.name }, gearInverted = true, onTitle = close, onGear = close,
         )
         Spacer(Modifier.height(24.dp))
@@ -432,7 +432,7 @@ fun ConnectCalendarScreen(viewModel: LauncherViewModel, nav: Nav, providerName: 
             ListRow("Phone calendars", if (access.calendar) "On" else "Off", onClick = {
                 if (!access.calendar) nav.go(Route.CalendarDenied)
             })
-            Text("Calendars already synced to this phone appear in personal space when calendar access is on.", style = Type.labelMuted)
+            Text("Calendars already synced to this phone appear in tardis when calendar access is on.", style = Type.labelMuted)
         }
     }
 }
@@ -523,7 +523,7 @@ fun CalendarDeniedScreen(viewModel: LauncherViewModel, nav: Nav) {
         },
     ) {
         Text("Bring your day into view.", style = ts(24f, 300, ls = -0.5f))
-        Text("Allow calendar access to show your phone’s events in personal space.", style = Type.bodyMuted)
+        Text("Allow calendar access to show your phone’s events in tardis.", style = Type.bodyMuted)
         SpaceButton("Use an .ics address instead", { nav.replace(Route.ConnectCalendar("Custom .ics Feed")) }, Modifier.fillMaxWidth())
     }
 }

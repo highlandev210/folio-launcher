@@ -194,13 +194,13 @@ fun LauncherSettingsScreen(viewModel: LauncherViewModel, nav: Nav) {
             }
             SettingsSection(
                 "Home app",
-                if (access.isHome) "personal space is your home screen." else "Another app is your home screen.",
+                if (access.isHome) "Folio is your home screen." else "Another app is your home screen.",
             ) {
                 SpaceButton("Change", { Access.open(context, Access.homeSettings(), Intent(Settings.ACTION_SETTINGS)) }, height = 40.dp)
             }
         }
         Text(
-            "personal space settings", style = Type.labelMuted,
+            "tardis settings", style = Type.labelMuted,
             modifier = Modifier.heightIn(min = 44.dp).tap { nav.go(Route.SpaceSettings(0)) }.padding(top = 15.dp),
         )
     }
@@ -282,7 +282,7 @@ fun RestrictedHelpSheet(onDismiss: () -> Unit) {
         )
         Spacer(Modifier.height(14.dp))
         listOf(
-            "Open App info for personal space.",
+            "Open App info for Folio.",
             "Tap ⋮ (More), then Allow restricted settings.",
             "Follow Android's steps, then turn on notification access.",
         ).forEachIndexed { index, step ->
@@ -343,7 +343,7 @@ private fun OnboardingWelcome(nav: Nav) {
         Text("A quieter\nhome screen.", style = bigTitle)
         Spacer(Modifier.height(16.dp))
         Text(
-            "personal space replaces your launcher with a short list of apps, your day, and notifications held until you want them.",
+            "Folio replaces your launcher with a short list of apps, your day, and notifications held until you want them.",
             style = Type.bodyMuted,
         )
         Spacer(Modifier.height(28.dp))
@@ -426,7 +426,7 @@ private fun OnboardingHome(viewModel: LauncherViewModel, nav: Nav) {
     OnboardingFrame(
         2, "Permissions are optional — turn them on when you need each feature.",
         actions = {
-            SpaceButton(if (access.isHome) "Start using personal space" else "Set as home app", {
+            SpaceButton(if (access.isHome) "Start using Folio" else "Set as home app", {
                 if (access.isHome) finish()
                 else {
                     val roles = context.getSystemService(RoleManager::class.java)
@@ -444,12 +444,12 @@ private fun OnboardingHome(viewModel: LauncherViewModel, nav: Nav) {
         Spacer(Modifier.height(72.dp))
         Text("Make it your\nhome screen", style = bigTitle)
         Spacer(Modifier.height(16.dp))
-        Text("Android asks which app to use as home. Choose personal space.", style = Type.bodyMuted)
+        Text("Android asks which app to use as home. Choose Folio.", style = Type.bodyMuted)
         Spacer(Modifier.height(12.dp))
         Text("Your current launcher stays installed, and you can switch back any time.", style = Type.bodyMuted)
         Spacer(Modifier.height(24.dp))
         Text(
-            "Until then, personal space opens like any other app and the home gesture goes to your old launcher.",
+            "Until then, Folio opens like any other app and the home gesture goes to your old launcher.",
             style = Type.labelMuted,
             modifier = Modifier.fillMaxWidth().topBorder().bottomBorder().padding(vertical = 16.dp),
         )
@@ -488,7 +488,7 @@ private fun OnboardingPermissions(viewModel: LauncherViewModel, nav: Nav) {
             }
             PermissionRow("Do Not Disturb access", "Focus", access.dnd, "Open settings") { Access.open(context, Access.dndSettings()) }
             PermissionRow("Contacts", "Search finds people", access.contacts, "Allow") { runtime.launch(Manifest.permission.READ_CONTACTS) }
-            PermissionRow("Calendar", "Your phone's calendars in personal space", access.calendar, "Allow") {
+            PermissionRow("Calendar", "Your phone's calendars in tardis", access.calendar, "Allow") {
                 runtime.launch(Manifest.permission.READ_CALENDAR)
             }
             if (Build.VERSION.SDK_INT >= 33) {

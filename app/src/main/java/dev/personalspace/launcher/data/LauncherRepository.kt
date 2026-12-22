@@ -65,7 +65,7 @@ open class LauncherRepository @Inject constructor(@ApplicationContext private va
                     val self = info.componentName.packageName == context.packageName
                     LaunchableApp(
                         info.componentName, user,
-                        if (self) "personal space" else info.label.toString(),
+                        if (self) "tardis" else info.label.toString(),
                         userManager.getSerialNumberForUser(user), self,
                     )
                 }

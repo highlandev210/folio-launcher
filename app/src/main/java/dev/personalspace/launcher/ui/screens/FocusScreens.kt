@@ -248,7 +248,7 @@ fun FocusItemScreen(viewModel: LauncherViewModel, nav: Nav) {
     val choose: (String, String) -> Unit = { item, source -> viewModel.setFocusItem(item, source); nav.back() }
     P1Screen(
         title = "Working on",
-        subtitle = "Choose an item from personal space.",
+        subtitle = "Choose an item from tardis.",
         onBack = { nav.back() },
         actions = { SpaceButton("Cancel", { nav.back() }, Modifier.fillMaxWidth()) },
     ) {
@@ -271,7 +271,7 @@ fun FocusItemScreen(viewModel: LauncherViewModel, nav: Nav) {
             }
         }
         if (rows.isEmpty()) {
-            Text("Nothing open in personal space today.", style = Type.bodyMuted)
+            Text("Nothing open in tardis today.", style = Type.bodyMuted)
             Divider()
         } else {
             Text("TODAY & ACTIVE", style = ts(12f, 400, Muted, ls = 0.72f))
@@ -319,7 +319,7 @@ fun FocusRunningScreen(viewModel: LauncherViewModel, nav: Nav) {
                 Text("Working on", style = Type.labelMuted)
                 Spacer(Modifier.height(1.8.dp))
                 Text(session.item, style = ts(20f, 400, lh = 1.4f, ls = -0.3f))
-                Text("From ${session.itemSource ?: "Today"} in personal space", style = Type.labelMuted)
+                Text("From ${session.itemSource ?: "Today"} in tardis", style = Type.labelMuted)
             }
         }
         Spacer(Modifier.height(30.dp))

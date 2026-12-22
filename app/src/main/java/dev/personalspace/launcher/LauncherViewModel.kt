@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
 /** A reversible removal shown briefly as an inline Undo bar. */
 data class UndoAction(val message: String, val onUndo: suspend () -> Unit)
 
-/** What happens when an app is opened from personal space. */
+/** What happens when an app is opened from Folio. */
 sealed interface LaunchDecision {
     data object Opened : LaunchDecision
     data object Self : LaunchDecision
@@ -290,7 +290,7 @@ class LauncherViewModel @Inject constructor(
         heldRepository.dismissPackage(group.packageName)
     }
 
-    // Personal space.
+    // Tardis.
 
     fun addToday(title: String, date: LocalDate, colour: Int) = save { if (title.isNotBlank()) space.addEvent(title, date, colour) }
     fun toggleItem(item: AgendaItem) = save { if (item.source == ItemSource.Local) item.localId?.let { space.toggleEvent(it) } }

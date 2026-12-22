@@ -93,7 +93,7 @@ class SampleSpace(val app: Application, store: DataStore<Preferences>) {
         val list = listOf(
             "Browser", "Calculator", "Calendar", "Camera", "Clock", "Files", "Find Hub", "Instagram", "Maps",
             "Messages", "Music", "News", "Notes", "Phone", "Settings", "YouTube",
-        ).map { appOf(it) }.plus(appOf("personal space", self = true))
+        ).map { appOf(it) }.plus(appOf("tardis", self = true))
             // Sorted as the launcher's repository sorts them.
             .sortedWith(compareBy(java.text.Collator.getInstance(java.util.Locale.getDefault())) { it.label })
         apps = list.associateBy { it.label }
@@ -101,7 +101,7 @@ class SampleSpace(val app: Application, store: DataStore<Preferences>) {
             UsageSnapshot(
                 granted = true, todayTotal = 72 * 60_000L,
                 perPackage = mapOf(
-                    pkg("Instagram") to 24 * 60_000L, pkg("personal space") to 22 * 60_000L,
+                    pkg("Instagram") to 24 * 60_000L, pkg("tardis") to 22 * 60_000L,
                     pkg("Messages") to 16 * 60_000L, pkg("Maps") to 6 * 60_000L, pkg("Music") to 4 * 60_000L,
                 ),
                 opens = mapOf(pkg("Instagram") to 3), unlocks = 23,
@@ -137,12 +137,12 @@ class SampleSpace(val app: Application, store: DataStore<Preferences>) {
     suspend fun seed() {
         settings.setOnboarded()
         val ids = apps.keys.map(::id).toSet()
-        listOf("Phone", "Messages", "Camera", "Maps", "Notes", "personal space").forEach { settings.setFavourite(id(it), true, ids) }
+        listOf("Phone", "Messages", "Camera", "Maps", "Notes", "tardis").forEach { settings.setFavourite(id(it), true, ids) }
         listOf("Browser", "Clock", "Files", "Find Hub", "Settings", "YouTube").forEach { settings.setHidden(id(it), true) }
         settings.setPause(id("Instagram"), 5)
         settings.setPause(id("News"), 5)
         settings.setLimit(id("Instagram"), 30)
-        settings.setFocusAllowed(setOf(id("Phone"), id("Messages"), id("Notes"), id("personal space")))
+        settings.setFocusAllowed(setOf(id("Phone"), id("Messages"), id("Notes"), id("tardis")))
         settings.setFocusItem("Fieldnotes: test keyboard nav", "Today")
         val today = LocalDate.now()
         fieldnotes = space.saveProject(
@@ -191,7 +191,7 @@ class SampleSpace(val app: Application, store: DataStore<Preferences>) {
         settings.setFocus(
             FocusSession(
                 now, now + 24 * 60_000 + 12_000, "Fieldnotes: test keyboard nav", "Today",
-                setOf(id("Phone"), id("Messages"), id("Notes"), id("personal space")), false, 1,
+                setOf(id("Phone"), id("Messages"), id("Notes"), id("tardis")), false, 1,
             ),
         )
     }

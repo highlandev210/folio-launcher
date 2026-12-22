@@ -36,7 +36,7 @@ import okhttp3.Request
 
 enum class ItemSource { Local, Phone, Calendar }
 
-/** One thing on a day, from personal space, a phone calendar or a subscribed calendar. */
+/** One thing on a day, from tardis, a phone calendar or a subscribed calendar. */
 data class AgendaItem(
     val key: String,
     val title: String,
@@ -107,7 +107,7 @@ class SpaceRepository @Inject constructor(
         )
     }
 
-    // Personal space items.
+    // Tardis items.
 
     suspend fun addEvent(title: String, date: LocalDate, colour: Int) =
         space.insert(EventEntity(title = title.trim(), epochDay = date.toEpochDay(), colour = colour))
@@ -259,7 +259,7 @@ class SpaceRepository @Inject constructor(
     }
 
     private fun request(url: String) = Request.Builder().url(url)
-        .header("User-Agent", "personal-space/0.2 (Android)")
+        .header("User-Agent", "Folio/0.2 (Android)")
         .header("Accept", "application/rss+xml, application/atom+xml, application/xml, text/xml, text/calendar, */*")
         .build()
 

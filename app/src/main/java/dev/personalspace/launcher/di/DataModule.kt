@@ -16,6 +16,7 @@ object DataModule {
     @Provides
     @Singleton
     fun database(@ApplicationContext context: Context): SpaceDatabase =
+        // The file keeps the app's first name, so existing installs keep their data.
         Room.databaseBuilder(context, SpaceDatabase::class.java, "personal-space.db")
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()

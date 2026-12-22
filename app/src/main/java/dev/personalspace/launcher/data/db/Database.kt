@@ -13,7 +13,7 @@ import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
-/** An item in Today or Coming up that lives in personal space. */
+/** An item in Today or Coming up that lives in tardis. */
 @Entity(tableName = "events")
 data class EventEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

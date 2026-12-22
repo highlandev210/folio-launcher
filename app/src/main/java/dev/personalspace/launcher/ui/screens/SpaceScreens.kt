@@ -134,7 +134,7 @@ fun intervalLabel(minutes: Int) = when (minutes) {
     else -> "Auto-refreshes every $minutes minutes"
 }
 
-/** Header shared by personal space and its settings: counts and the gear button. */
+/** Header shared by tardis and its settings: counts and the gear button. */
 @Composable
 fun SpaceHeader(
     title: String?,

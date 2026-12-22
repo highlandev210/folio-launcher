@@ -335,7 +335,7 @@ private fun TodayCard(item: AgendaItem?, open: Int, active: Int, onClick: () -> 
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // Blue marks "today" here, as in personal space's "1 today"; the item keeps its own colour there.
+            // Blue marks "today" here, as in tardis's "1 today"; the item keeps its own colour there.
             Dot(if (item != null) DotBlue else GreyDot, 8.dp)
             Spacer(Modifier.width(10.dp))
             Text(
@@ -346,7 +346,7 @@ private fun TodayCard(item: AgendaItem?, open: Int, active: Int, onClick: () -> 
             Text(if (item != null) item.start?.let { Formats.shortTime(it) } ?: "Today" else "Today", style = Type.small)
         }
         Text(
-            "$open today · $active active · open personal space",
+            "$open today · $active active · open tardis",
             style = ts(14f, 300, Muted, lh = 1.4286f, tnum = true),
             modifier = Modifier.padding(start = 18.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
@@ -446,12 +446,12 @@ private fun HomeEmptyPage(viewModel: LauncherViewModel, nav: Nav) {
     }
 }
 
-/** Personal space with nothing in it yet. */
+/** Tardis with nothing in it yet. */
 @Composable
 private fun SpaceEmptyPage(nav: Nav) {
     val now = rememberNow(60_000)
     P1Screen(
-        title = "personal space",
+        title = "tardis",
         subtitle = "${Formats.greeting(now.hour)}. A clear day ahead.",
         onBack = null,
         actions = { SpaceButton("Home →", { nav.home(HOME_PAGE) }, Modifier.fillMaxWidth(), height = 48.dp) },
