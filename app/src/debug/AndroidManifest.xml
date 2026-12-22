@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug builds only: each design screen over sample data, in a process of its own. -->
+        <activity
+            android:name=".gallery.GalleryActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:process=":gallery"
+            android:taskAffinity="dev.personalspace.launcher.gallery"
+            android:theme="@style/Theme.PersonalSpace" />
+    </application>
+</manifest>
